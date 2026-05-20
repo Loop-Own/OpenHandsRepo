@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.flowplugin</id>
+    <name>Flow Diagram Editor</name>
+    <version>1.0.0</version>
+    <vendor>FlowPlugin</vendor>
+    
+    <description>
+        IntelliJ IDEA plugin for viewing and editing .flw flow diagram files.
+        Supports visualization, editing, and real-time preview.
+    </description>
+    
+    <category>Editor</category>
+    
+    <depends>com.intellij.modules.platform</depends>
+    
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Register file type -->
+        <fileTypeFactory implementation="com.flowplugin.filetype.FlowFileTypeFactory"/>
+        
+        <!-- Register editor provider for .flw files -->
+        <editorViewProvider implementation="com.flowplugin.editor.FlowEditorProvider"/>
+    </extensions>
+    
+    <applicationListeners>
+        <listener class="com.flowplugin.watcher.FlowFileWatcher" topic="com.intellij.openapi.vfs.VirtualFileManager"/>
+    </applicationListeners>
+</idea-plugin>
